@@ -400,8 +400,8 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].price_display` | string |  |
 | `results[].property_type` | string |  |
 | `results[].listing_update` | string |  |
-| `results[].price_frequency` | object |  |
-| `results[].price_qualifier` | object |  |
+| `results[].price_frequency` | null |  |
+| `results[].price_qualifier` | null |  |
 | `results[].transaction_type` | string |  |
 
 ## Code examples in other languages
