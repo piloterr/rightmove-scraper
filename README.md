@@ -15,8 +15,8 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Rightmove Property API](#rightmove-property-api) | `/v2/rightmove/property` | 2 | Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent. |
-| [Rightmove Search API](#rightmove-search-api) | `/v2/rightmove/search` | 2 | Search Rightmove by a UK place name or a search URL. Each card has a numeric price, a price label rebuilt from that number, the address, the agent, and a property URL. |
+| [Rightmove Property API](#rightmove-property-api) | `/v2/rightmove/property` | 200 | Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent. |
+| [Rightmove Search API](#rightmove-search-api) | `/v2/rightmove/search` | 200 | Search Rightmove by a UK place name or a search URL. Each card has a numeric price, a price label rebuilt from that number, the address, the agent, and a property URL. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent.
 
-`GET | POST https://api.piloterr.com/v2/rightmove/property` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/rightmove/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -223,7 +223,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Rightmove by a UK place name or a search URL. Each card has a numeric price, a price label rebuilt from that number, the address, the agent, and a property URL.
 
-`GET | POST https://api.piloterr.com/v2/rightmove/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/rightmove/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -446,7 +446,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/rightmove/property` **2**, `/v2/rightmove/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/rightmove/property` **200**, `/v2/rightmove/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Rightmove API return?
 
