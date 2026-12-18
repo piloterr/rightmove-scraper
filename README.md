@@ -9,14 +9,14 @@
 The **Piloterr Rightmove Scraper API** lets you extract public data from Rightmove as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
 - **Rightmove Property API** — Read one Rightmove property from its URL or numeric id.
-- **Rightmove Search API** — Search Rightmove by a UK place name or a search URL.
+- **Rightmove Search API** — Search Rightmove by UK place name or search URL and get one page of listings with asking price, price label, address, bedrooms and agent.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
 | [Rightmove Property API](#rightmove-property-api) | `/v2/rightmove/property` | 200 | Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent. |
-| [Rightmove Search API](#rightmove-search-api) | `/v2/rightmove/search` | 200 | Search Rightmove by a UK place name or a search URL. Each card has a numeric price, a price label rebuilt from that number, the address, the agent, and a property URL. |
+| [Rightmove Search API](#rightmove-search-api) | `/v2/rightmove/search` | 200 | Search Rightmove by UK place name or search URL and get one page of listings with asking price, price label, address, bedrooms and agent. |
 
 ## Table of contents
 
@@ -221,7 +221,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## Rightmove Search API
 
-Search Rightmove by a UK place name or a search URL. Each card has a numeric price, a price label rebuilt from that number, the address, the agent, and a property URL.
+Search Rightmove by UK place name or search URL and get one page of listings with asking price, price label, address, bedrooms and agent.
 
 `GET | POST https://api.piloterr.com/v2/rightmove/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
