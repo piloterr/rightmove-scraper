@@ -1,21 +1,21 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Rightmove Scraper API by Piloterr – scrape Rightmove data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=rightmove-scraper"><img src="images/banner.png" alt="Rightmove Scraper API by Piloterr – scrape Rightmove data as JSON" width="100%"></a>
 </p>
 
 # Rightmove Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=rightmove-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Rightmove Scraper API** lets you extract public data from Rightmove as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Rightmove Property API** — Read one Rightmove property from its URL or numeric id.
+- **Rightmove Property API** — Read one Rightmove property from its URL or numeric id: price, tenure, floor area, photos, nearby stations and the estate agent.
 - **Rightmove Search API** — Search Rightmove by UK place name or search URL and get one page of listings with asking price, price label, address, bedrooms and agent.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Rightmove Property API](#rightmove-property-api) | `/v2/rightmove/property` | 200 | Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent. |
+| [Rightmove Property API](#rightmove-property-api) | `/v2/rightmove/property` | 200 | Read one Rightmove property from its URL or numeric id |
 | [Rightmove Search API](#rightmove-search-api) | `/v2/rightmove/search` | 200 | Search Rightmove by UK place name or search URL and get one page of listings with asking price, price label, address, bedrooms and agent. |
 
 ## Table of contents
@@ -33,7 +33,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=rightmove-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Rightmove Property API
 
-Read one Rightmove property from its URL or numeric id. The response is a flat object with price, tenure, floor area, stations, and the agent.
+Read one Rightmove property from its URL or numeric id: price, tenure, floor area, photos, nearby stations and the estate agent.
 
 `GET | POST https://api.piloterr.com/v2/rightmove/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Read one Rightmove property from its URL or numeric id. The response is a flat o
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Rightmove property URL or the numeric id. |
-| `return_page_source` | boolean | — | Optional. Default false. |
+| `query` | string | ✅ | Rightmove property URL, or the numeric property id. A search URL returns 400. Example: |
+| `return_page_source` | boolean | — | Return the page HTML in result instead of the parsed property. Example: |
 
 ### Python example
 
@@ -185,7 +185,7 @@ Example response from the API reference, abridged — real values depend on the 
   "price_display": "£415,000",
   "property_type": "Apartment",
   "floor_area_sqm": 63,
-  "listing_update": "Reduced today"
+  "listing_update": "Reduced on 30/10/2026"
 }
 ```
 
@@ -193,31 +193,31 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | integer |  |
-| `url` | string |  |
-| `agent` | object |  |
+| `id` | integer | Rightmove property id. |
+| `url` | string | Property URL. |
+| `agent` | object | Estate agent branch: name, phone, url and logo. |
 | `agent.url` | string |  |
 | `agent.logo` | string |  |
 | `agent.name` | string |  |
 | `agent.phone` | string |  |
-| `price` | integer |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `tenure` | string |  |
-| `address` | string |  |
-| `channel` | string |  |
-| `summary` | string |  |
-| `bedrooms` | integer |  |
-| `currency` | string |  |
-| `latitude` | number |  |
-| `postcode` | string |  |
-| `bathrooms` | integer |  |
-| `longitude` | number |  |
-| `published` | boolean |  |
-| `floorplans` | string[] |  |
-| `description` | string |  |
-| `country_code` | string |  |
-| `key_features` | string[] |  |
+| `price` | integer | Asking price or rent. |
+| `title` | string | Page title. |
+| `images` | string[] | Photo URLs. |
+| `tenure` | string | Tenure such as LEASEHOLD, or null. |
+| `address` | string | Address as displayed. |
+| `channel` | string | Rightmove channel code, such as RES_BUY, RES_NEW or STU_LET. |
+| `summary` | string | Short phrase such as 2 bedroom apartment. |
+| `bedrooms` | integer | Number of bedrooms. |
+| `currency` | string | Currency code. |
+| `latitude` | number | Latitude. |
+| `postcode` | string | Postcode. |
+| `bathrooms` | integer | Number of bathrooms, or null. |
+| `longitude` | number | Longitude. |
+| `published` | boolean | Whether the listing is published. |
+| `floorplans` | string[] | Floor plan URLs. |
+| `description` | string | Listing text. |
+| `country_code` | string | Country code. |
+| `key_features` | string[] | Feature lines of the listing. |
 
 ## Rightmove Search API
 
@@ -231,7 +231,7 @@ Search Rightmove by UK place name or search URL and get one page of listings wit
 |---|---|---|---|
 | `query` | string | ✅ | UK place name or a Rightmove search URL. |
 | `page` | number | — | Results page, from 1. |
-| `return_page_source` | boolean | — | Optional. Default false. |
+| `return_page_source` | boolean | — | When true, the answer is result, the page source, instead of the parsed listings. |
 
 ### Python example
 
@@ -378,7 +378,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, url, address, summary, price, price_display, price_qualifier, price_frequency, currency, bedrooms, bathrooms, property_type, tenure, f |
 | `results[].id` | integer |  |
 | `results[].url` | string |  |
 | `results[].agent` | object |  |
@@ -431,7 +431,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Rightmove plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Rightmove plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=rightmove-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -447,7 +447,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/rightmove/property` **200**, `/v2/rightmove/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/rightmove/property` **200**, `/v2/rightmove/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=rightmove-scraper) for plans.
 
 ### What data does the Rightmove API return?
 
@@ -494,20 +494,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=rightmove-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=rightmove-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=rightmove-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=rightmove-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Rightmove is a trademark of its respective owner. This repository is not affiliated with or endorsed by Rightmove. Examples are released under the MIT license.</sub>
